@@ -65,3 +65,22 @@ A dictionary stores each word as a key and its count as a value. It makes search
 Q3. When would you reach for a set in these problems?
 
 I would use a set when I want to remove duplicate values and keep only unique items. A set is useful when duplicate elements are not required.
+
+Task 6:
+1. Why return a dict rather than four separate values here?
+
+Returning a dictionary allows us to store multiple related values in one place using meaningful keys like min, max, mean, and count. It makes the output easy to read, access, maintain, and extend.
+
+2. What specific error should safe_divide catch, and why not catch everything?
+
+The safe_divide() function should catch ZeroDivisionError because it occurs when we divide a number by zero.
+
+We should not catch every exception because it can hide unexpected errors and make debugging difficult. Catching specific exceptions makes the code safer and easier to maintain.
+
+3. How do type hints and docstrings help the next person (including future you)?
+
+Type Hints: Explain what type of input a function expects and what type of output it returns.
+
+Docstrings: Explain the purpose and functionality of a function.
+
+They improve code readability, maintainability, collaboration, and debugging.
