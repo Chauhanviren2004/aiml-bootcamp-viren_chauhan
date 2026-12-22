@@ -70,3 +70,37 @@ Name,City
 Viren,"Ahmedabad, Gujarat"
 
 Using split(",") incorrectly separates Ahmedabad and Gujarat into two values. The csv module handles this correctly.
+# TASK 07 
+1. What does activating an environment actually change?
+- Activating a virtual environment changes the PATH variable so that Python and pip use the virtual environment instead of the system Python. It also shows `(.venv)` in the terminal.
+
+2. Why commit requirements.txt but never the .venv folder?
+- We commit `requirements.txt` because it contains the required packages and their versions. We do not commit `.venv` because it contains large, machine-specific files and can be recreated on another computer.
+
+3. What is the difference between pip freeze and manually listing your packages?
+
+- `pip freeze` automatically lists all installed packages with their exact versions. Manually listing packages means writing the required packages and versions ourselves.
+
+# Task 8:
+1. What do n, s, c, p, l and q do in pdb?
+- n – Execute the next line.
+- s – Step into a function.
+- c – Continue execution.
+- p – Print variable value.
+- l – List source code.
+- q – Quit the debugger.
+2. What is the difference between n (next) and s (step)?
+- n executes the next line without entering a function.
+- s enters a function and executes it line by line.
+3. Does your editor have a built-in debugger? Find it. Set a breakpoint by clicking the gutter.
+
+Yes, VS Code has a built-in debugger with the Python Debugger extension.
+
+Steps:
+1. Open the Python file in VS Code.
+2. Click the left gutter beside a line number.
+3. A red dot appears (breakpoint).
+4. Press F5 to start debugging.
+5. Use F10 to go to the next line and F11 to step into a function.
+
+As this conversation gets longer, ChatGPT m
