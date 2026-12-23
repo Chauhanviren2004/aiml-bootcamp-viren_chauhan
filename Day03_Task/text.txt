@@ -1,0 +1,7 @@
+Python is a popular programming language. Python is easy to learn and easy to use.
+
+Machine learning is a part of artificial intelligence. Python is widely used in machine learning and data science.
+
+Data science helps us understand data. Python provides many useful libraries for data analysis. Libraries like NumPy and Pandas are popular in Python.
+
+Artificial intelligence is changing the world. Machine learning helps computers learn from data. Python makes machine learning projects easier to build and understand.
