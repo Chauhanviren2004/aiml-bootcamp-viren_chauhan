@@ -74,3 +74,28 @@ Example:
 - Ruff can catch undefined variables, unused imports, undefined names, and some common coding mistakes without executing the program.
 
 # Task 05: Look up questions
+1. What is a Git hook? What other moments can hooks fire on besides commit?
+- A Git hook is a script that runs automatically when a specific Git event happens. Hooks can also run during push, merge, checkout, rebase, and other Git operations.
+
+2. Why block a bad commit instead of just warning about it?
+- Blocking a bad commit prevents errors and poor-quality code from entering the repository. It helps maintain code quality and saves time.
+
+3. What happens when a teammate clones your repo — do they get your hooks automatically?
+- No. Git hooks are not copied automatically when someone clones a repository. Teammates must install them separately using `pre-commit install`.
+
+# Task 06: Look up questions
+1. What logic from your notebook is worth keeping, and what was just exploration?
+- The important logic worth keeping is adding student marks, calculating average marks, and finding the highest and lowest marks. These are useful features of the Student class.
+- Printing output and experimenting with different student objects were mainly for learning and exploration.
+
+2. Which edge cases in your code are most likely to break? Those need tests most.
+- The most important edge case is an empty marks list. Calculating average, highest, or lowest marks without any marks can cause errors.
+- I added tests to make sure these methods return `0.0` when the marks list is empty.
+Other useful edge cases include a single mark, duplicate marks, and zero marks.
+
+3. If a teammate opened this repo cold, could they run it from your README alone?
+- Yes. The README explains the purpose of the module, its features, testing instructions, and commands.
+- A teammate needs Python and the required development tools installed. They can then run the tests using:
+```bash
+pytest -v test_student_utils.py
+```
