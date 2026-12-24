@@ -1,0 +1,2009 @@
+From 009b87339245db5a1dc0eb06f56069ecfc609256 Mon Sep 17 00:00:00 2001
+From: Viren Chauhan <chauhanviren839@gmail.com>
+Date: Wed, 23 Dec 2026 12:12:46 +0530
+Subject: [PATCH] Day 03 Python Functional Programming tasks
+
+---
+ Day03_Task/Day03_Functional_Python.ipynb | 1145 ++++++++++++++++++++++
+ Day03_Task/Extra/app.log                 |  250 +++++
+ Day03_Task/Extra/scretch_tasks.py        |  112 +++
+ Day03_Task/README.md                     |  184 ++++
+ Day03_Task/app.log                       |  250 +++++
+ Day03_Task/text.txt                      |    7 +
+ 6 files changed, 1948 insertions(+)
+ create mode 100644 Day03_Task/Day03_Functional_Python.ipynb
+ create mode 100644 Day03_Task/Extra/app.log
+ create mode 100644 Day03_Task/Extra/scretch_tasks.py
+ create mode 100644 Day03_Task/README.md
+ create mode 100644 Day03_Task/app.log
+ create mode 100644 Day03_Task/text.txt
+
+diff --git a/Day03_Task/Day03_Functional_Python.ipynb b/Day03_Task/Day03_Functional_Python.ipynb
+new file mode 100644
+index 0000000..922f214
+--- /dev/null
++++ b/Day03_Task/Day03_Functional_Python.ipynb
+@@ -0,0 +1,1145 @@
++{
++ "cells": [
++  {
++   "cell_type": "markdown",
++   "id": "8cd330fd",
++   "metadata": {},
++   "source": [
++    "Part A — the ten problems\n",
++    "Your curriculum asks for ten short problems solved with functional patterns. Here they are. Put them all in\n",
++    "functional_ten.py, numbered with comments.\n",
++    "TASK 01\n",
++    "The ten problems\n",
++    "Each one is small. The point is reaching for the right tool, not the difficulty.\n",
++    "What to do"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "52dc9328",
++   "metadata": {},
++   "source": [
++    "##  1. Given a list of numbers, return the squares of only the odd ones."
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 15,
++   "id": "4156db42",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "1 Loop: [1, 9, 25]\n",
++      "1 Functional: [1, 9, 25]\n"
++     ]
++    }
++   ],
++   "source": [
++    "nums = [1, 2, 3, 4, 5]\n",
++    "\n",
++    "# Loop version\n",
++    "out = []\n",
++    "for n in nums:\n",
++    "    if n % 2 != 0:\n",
++    "        out.append(n * n)\n",
++    "\n",
++    "print(\"Loop Version:\", out)\n",
++    "\n",
++    "# Functional version\n",
++    "out = [n * n for n in nums if n % 2 != 0]\n",
++    "\n",
++    "print(\"Functional Version:\", out)\n",
++    "# I prefer functional because it is shorter and easier to read."
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "f30cc3bc",
++   "metadata": {},
++   "source": [
++    "2. Given a list of names, return them uppercased and stripped of whitespace."
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 18,
++   "id": "7403a341",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "List: ['Shyam', 'Ravi', 'Sita', 'Gita']\n",
++      "Loop Version: ['SHYAM', 'RAVI', 'SITA', 'GITA']\n",
++      "Functional Version: ['SHYAM', 'RAVI', 'SITA', 'GITA']\n"
++     ]
++    }
++   ],
++   "source": [
++    "names=[\"Shyam\",\"Ravi\",\"Sita\",\"Gita\"]\n",
++    "print(\"List:\", names)\n",
++    "# Loop version\n",
++    "out = []\n",
++    "for name in names:\n",
++    "    out.append(name.strip().upper())\n",
++    "\n",
++    "print(\"Loop Version:\", out)\n",
++    "\n",
++    "# Functional version\n",
++    "out = list(map(lambda name: name.strip().upper(), names))\n",
++    "\n",
++    "print(\"Functional Version:\", out)\n",
++    "# I prefer functional because map makes transformation simple.\n"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "dc5449bf",
++   "metadata": {},
++   "source": [
++    "3. Given two lists of equal length, return a list of their pairwise products.\n"
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 19,
++   "id": "2ba4d0c2",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "Loop Version: [6, 14, 24, 36, 50]\n",
++      "Functional Version: [6, 14, 24, 36, 50]\n"
++     ]
++    }
++   ],
++   "source": [
++    "num1=[1,2,3,4,5]\n",
++    "num2=[6,7,8,9,10]\n",
++    "# Loop version\n",
++    "out=[]\n",
++    "for i in range(len(num1)):\n",
++    "    out.append(num1[i]*num2[i])\n",
++    "print(\"Loop Version:\", out)\n",
++    "\n",
++    "# Functional version\n",
++    "out=list(map(lambda x,y:x*y,num1,num2))\n",
++    "print(\"Functional Version:\", out)\n",
++    "\n",
++    "# I prefer functional because map handles pairwise operations easily.\n"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "4b268f27",
++   "metadata": {},
++   "source": [
++    "4. Given a list of words, return only those longer than 4 characters"
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 20,
++   "id": "98ea40c3",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "Loop Version: ['apple', 'banana', 'mango']\n",
++      "Functional Version: ['apple', 'banana', 'mango']\n"
++     ]
++    }
++   ],
++   "source": [
++    "words = [\"apple\", \"cat\", \"banana\", \"dog\", \"mango\"]\n",
++    "\n",
++    "# Loop version\n",
++    "out = []\n",
++    "for word in words:\n",
++    "    if len(word) > 4:\n",
++    "        out.append(word)\n",
++    "\n",
++    "print(\"Loop Version:\", out)\n",
++    "\n",
++    "# Functional version\n",
++    "out = list(filter(lambda word: len(word) > 4, words))\n",
++    "\n",
++    "print(\"Functional Version:\", out)"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "828fc7e1",
++   "metadata": {},
++   "source": [
++    "5. Given a list of numbers, find the product of all of them (use reduce)."
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 23,
++   "id": "e152a3d2",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "Loop Version: 120\n",
++      "Functional Version: 120\n"
++     ]
++    }
++   ],
++   "source": [
++    "from functools import reduce\n",
++    "nums = [1, 2, 3, 4, 5]\n",
++    "\n",
++    "# Loop version\n",
++    "out = 1\n",
++    "for n in nums:\n",
++    "    out = out * n\n",
++    "\n",
++    "print(\"Loop Version:\", out)\n",
++    "\n",
++    "# Functional version\n",
++    "out = reduce(lambda x, y: x * y, nums)\n",
++    "\n",
++    "print(\"Functional Version:\", out)\n"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "086df3f9",
++   "metadata": {},
++   "source": [
++    " 6. Given a list of dicts with a \"price\" key, return the total price"
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 25,
++   "id": "7af197bd",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "Loop Version: 52000\n",
++      "Functional Version: 52000\n"
++     ]
++    }
++   ],
++   "source": [
++    "\n",
++    "products = [\n",
++    "    {\"name\": \"Laptop\", \"price\": 50000},\n",
++    "    {\"name\": \"Mouse\", \"price\": 500},\n",
++    "    {\"name\": \"Keyboard\", \"price\": 1500}\n",
++    "]\n",
++    "\n",
++    "# Loop version\n",
++    "out = 0\n",
++    "for item in products:\n",
++    "    out += item[\"price\"]\n",
++    "\n",
++    "print(\"Loop Version:\", out)\n",
++    "\n",
++    "# Functional version\n",
++    "out = sum(map(lambda item: item[\"price\"], products))\n",
++    "\n",
++    "print(\"Functional Version:\", out)"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "eba6b6cd",
++   "metadata": {},
++   "source": [
++    " 7. Given a nested list [[1,2],[3,4],[5]], flatten it to [1,2,3,4,5]."
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 26,
++   "id": "8fde365a",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "Loop Version: [1, 2, 3, 4, 5]\n",
++      "Functional Version: [1, 2, 3, 4, 5]\n"
++     ]
++    }
++   ],
++   "source": [
++    "nested = [[1, 2], [3, 4], [5]]\n",
++    "\n",
++    "# Loop version\n",
++    "out = []\n",
++    "for sublist in nested:\n",
++    "    for n in sublist:\n",
++    "        out.append(n)\n",
++    "\n",
++    "print(\"Loop Version:\", out)\n",
++    "\n",
++    "# Functional version\n",
++    "out = [n for sublist in nested for n in sublist]\n",
++    "\n",
++    "print(\"Functional Version:\", out)"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "10bb4410",
++   "metadata": {},
++   "source": [
++    " 8. Given a list of strings, return a dict mapping each to its length"
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 27,
++   "id": "db82915b",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "Loop Version: {'Python': 6, 'FastAPI': 7, 'AI': 2, 'Machine Learning': 16}\n",
++      "Functional Version: {'Python': 6, 'FastAPI': 7, 'AI': 2, 'Machine Learning': 16}\n"
++     ]
++    }
++   ],
++   "source": [
++    "strings = [\"Python\", \"FastAPI\", \"AI\", \"Machine Learning\"]\n",
++    "\n",
++    "# Loop version\n",
++    "out = {}\n",
++    "for word in strings:\n",
++    "    out[word] = len(word)\n",
++    "\n",
++    "print(\"Loop Version:\", out)\n",
++    "\n",
++    "# Functional version\n",
++    "out = dict(map(lambda word: (word, len(word)), strings))\n",
++    "\n",
++    "print(\"Functional Version:\", out)\n"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "ba730eb4",
++   "metadata": {},
++   "source": [
++    "9. Given a list of mixed values, drop everything falsy (0, \"\", None, [])"
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 29,
++   "id": "a8dc970b",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "Loop Version: [10, 'Hello', 20]\n",
++      "Functional Version: [10, 'Hello', 20]\n"
++     ]
++    }
++   ],
++   "source": [
++    "values = [10, 0, \"Hello\", \"\", None, [], 20, False]\n",
++    "\n",
++    "# Loop version\n",
++    "out = []\n",
++    "for value in values:\n",
++    "    if value:\n",
++    "        out.append(value)\n",
++    "\n",
++    "print(\"Loop Version:\", out)\n",
++    "\n",
++    "# Functional version\n",
++    "out = list(filter(None, values))\n",
++    "\n",
++    "print(\"Functional Version:\", out)"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "0639cc35",
++   "metadata": {},
++   "source": [
++    "10. Given a list of numbers, return the running total: [1,2,3] becomes [1,3,6]"
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 31,
++   "id": "91011090",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "Loop Version: [1, 3, 6]\n",
++      "Functional Version: [1, 3, 6]\n"
++     ]
++    }
++   ],
++   "source": [
++    "nums = [1, 2, 3]\n",
++    "\n",
++    "# Loop version\n",
++    "out = []\n",
++    "total = 0\n",
++    "\n",
++    "for n in nums:\n",
++    "    total += n\n",
++    "    out.append(total)\n",
++    "\n",
++    "print(\"Loop Version:\", out)\n",
++    "\n",
++    "# Functional version\n",
++    "out = []\n",
++    "reduce(lambda total, n: (out.append(total + n) or total + n), nums, 0)\n",
++    "\n",
++    "print(\"Functional Version:\", out)"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "392f84e2",
++   "metadata": {},
++   "source": [
++    "Part B — the curriculum tasks\n",
++    "TASK 02\n",
++    "Word frequency with Counter\n",
++    "The task your curriculum names directly. Do it twice — the hard way, then the right way.\n",
++    "What to do\n",
++    "• Find or create a text file with real prose. A few paragraphs is enough.\n",
++    "• Count word frequencies by hand first: a plain dict, a loop, and .get().\n",
++    "• Now do it with Counter. Compare your line counts.\n",
++    "• Print the 10 most common words using most_common().\n",
++    "• Notice the top words are 'the', 'a', 'and'. Filter out stopwords and rerun. Now it is interesting.\n",
++    "• Normalise properly: lowercase everything and strip punctuation before counting."
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 32,
++   "id": "8e3a499a",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "1. Dictionary Count:\n",
++      "{'python': 5, 'is': 5, 'a': 2, 'popular': 2, 'programming': 1, 'language.': 1, 'easy': 2, 'to': 3, 'learn': 2, 'and': 4, 'use.': 1, 'machine': 4, 'learning': 4, 'part': 1, 'of': 1, 'artificial': 2, 'intelligence.': 1, 'widely': 1, 'used': 1, 'in': 2, 'data': 3, 'science.': 1, 'science': 1, 'helps': 2, 'us': 1, 'understand': 1, 'data.': 2, 'provides': 1, 'many': 1, 'useful': 1, 'libraries': 2, 'for': 1, 'analysis.': 1, 'like': 1, 'numpy': 1, 'pandas': 1, 'are': 1, 'python.': 1, 'intelligence': 1, 'changing': 1, 'the': 1, 'world.': 1, 'computers': 1, 'from': 1, 'makes': 1, 'projects': 1, 'easier': 1, 'build': 1, 'understand.': 1}\n",
++      "\n",
++      "2. Counter Count:\n",
++      "Counter({'python': 5, 'is': 5, 'and': 4, 'machine': 4, 'learning': 4, 'to': 3, 'data': 3, 'a': 2, 'popular': 2, 'easy': 2, 'learn': 2, 'artificial': 2, 'in': 2, 'helps': 2, 'data.': 2, 'libraries': 2, 'programming': 1, 'language.': 1, 'use.': 1, 'part': 1, 'of': 1, 'intelligence.': 1, 'widely': 1, 'used': 1, 'science.': 1, 'science': 1, 'us': 1, 'understand': 1, 'provides': 1, 'many': 1, 'useful': 1, 'for': 1, 'analysis.': 1, 'like': 1, 'numpy': 1, 'pandas': 1, 'are': 1, 'python.': 1, 'intelligence': 1, 'changing': 1, 'the': 1, 'world.': 1, 'computers': 1, 'from': 1, 'makes': 1, 'projects': 1, 'easier': 1, 'build': 1, 'understand.': 1})\n",
++      "\n",
++      "3. Top 10 Common Words:\n",
++      "[('python', 5), ('is', 5), ('and', 4), ('machine', 4), ('learning', 4), ('to', 3), ('data', 3), ('a', 2), ('popular', 2), ('easy', 2)]\n",
++      "\n",
++      "4. After Removing Stopwords:\n",
++      "[('python', 5), ('machine', 4), ('learning', 4), ('data', 3), ('popular', 2), ('easy', 2), ('learn', 2), ('artificial', 2), ('helps', 2), ('data.', 2)]\n",
++      "\n",
++      "5. Normalized Word Count:\n",
++      "[('python', 6), ('is', 5), ('data', 5), ('and', 4), ('machine', 4), ('learning', 4), ('to', 3), ('a', 2), ('popular', 2), ('easy', 2)]\n",
++      "\n",
++      "6. Final Word Frequency:\n",
++      "[('python', 6), ('data', 5), ('machine', 4), ('learning', 4), ('popular', 2), ('easy', 2), ('learn', 2), ('artificial', 2), ('intelligence', 2), ('science', 2)]\n"
++     ]
++    }
++   ],
++   "source": [
++    "\n",
++    "from collections import Counter\n",
++    "import string\n",
++    "\n",
++    "# Read text file\n",
++    "with open(\"text.txt\", \"r\") as f:\n",
++    "    text = f.read().lower()\n",
++    "\n",
++    "# Split words\n",
++    "words = text.split()\n",
++    "\n",
++    "# 1. Normal dictionary method\n",
++    "counts = {}\n",
++    "\n",
++    "for word in words:\n",
++    "    counts[word] = counts.get(word, 0) + 1\n",
++    "\n",
++    "print(\"1. Dictionary Count:\")\n",
++    "print(counts)\n",
++    "\n",
++    "# 2. Counter method\n",
++    "counter_counts = Counter(words)\n",
++    "\n",
++    "print(\"\\n2. Counter Count:\")\n",
++    "print(counter_counts)\n",
++    "\n",
++    "# 3. Top 10 common words\n",
++    "print(\"\\n3. Top 10 Common Words:\")\n",
++    "print(counter_counts.most_common(10))\n",
++    "\n",
++    "# 4. Remove stopwords\n",
++    "stopwords = {\n",
++    "    \"the\", \"a\", \"and\", \"is\", \"to\",\n",
++    "    \"of\", \"in\", \"are\", \"from\", \"for\",\n",
++    "    \"it\", \"with\", \"like\", \"as\"\n",
++    "}\n",
++    "\n",
++    "filtered_words = []\n",
++    "\n",
++    "for word in words:\n",
++    "    if word not in stopwords:\n",
++    "        filtered_words.append(word)\n",
++    "\n",
++    "filtered_counts = Counter(filtered_words)\n",
++    "\n",
++    "print(\"\\n4. After Removing Stopwords:\")\n",
++    "print(filtered_counts.most_common(10))\n",
++    "\n",
++    "# 5. Normalize punctuation\n",
++    "clean_words = []\n",
++    "\n",
++    "for word in words:\n",
++    "    word = word.strip(string.punctuation)\n",
++    "    if word:\n",
++    "        clean_words.append(word)\n",
++    "\n",
++    "clean_counts = Counter(clean_words)\n",
++    "\n",
++    "print(\"\\n5. Normalized Word Count:\")\n",
++    "print(clean_counts.most_common(10))\n",
++    "\n",
++    "# 6. Remove stopwords after normalization\n",
++    "final_words = [\n",
++    "    word for word in clean_words\n",
++    "    if word not in stopwords\n",
++    "]\n",
++    "\n",
++    "final_counts = Counter(final_words)\n",
++    "\n",
++    "print(\"\\n6. Final Word Frequency:\")\n",
++    "print(final_counts.most_common(10))\n",
++    "\n",
++    "# I prefer Counter because it counts word frequencies\n",
++    "# with less code and provides most_common() directly.\n"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "0e68082a",
++   "metadata": {},
++   "source": [
++    "TASK 03\n",
++    "Combinations with itertools\n",
++    "The second task your curriculum names. Learn the difference between combinations and permutations properly.\n",
++    "What to do\n",
++    "• Given a list of 5 student names, generate every possible pair.\n",
++    "• How many pairs did you get? Work out the formula by hand and confirm it matches.\n",
++    "• Now generate every possible ordered pair with permutations. Different count — explain why in a comment.\n",
++    "• Use product to generate every combination of 3 shirt colours and 2 sizes.\n",
++    "• Practical: given 4 features in a dataset, list every possible subset of features (all sizes, including empty and full).\n",
++    "This is a real thing you do in feature selection."
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 33,
++   "id": "c96a6d2d",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "1. Student Combinations:\n",
++      "('asha', 'ravi')\n",
++      "('asha', 'meera')\n",
++      "('asha', 'dev')\n",
++      "('asha', 'priya')\n",
++      "('ravi', 'meera')\n",
++      "('ravi', 'dev')\n",
++      "('ravi', 'priya')\n",
++      "('meera', 'dev')\n",
++      "('meera', 'priya')\n",
++      "('dev', 'priya')\n",
++      "Total Pairs: 10\n",
++      "Formula Result: 10\n",
++      "\n",
++      "2. Student Permutations:\n",
++      "('asha', 'ravi')\n",
++      "('asha', 'meera')\n",
++      "('asha', 'dev')\n",
++      "('asha', 'priya')\n",
++      "('ravi', 'asha')\n",
++      "('ravi', 'meera')\n",
++      "('ravi', 'dev')\n",
++      "('ravi', 'priya')\n",
++      "('meera', 'asha')\n",
++      "('meera', 'ravi')\n",
++      "('meera', 'dev')\n",
++      "('meera', 'priya')\n",
++      "('dev', 'asha')\n",
++      "('dev', 'ravi')\n",
++      "('dev', 'meera')\n",
++      "('dev', 'priya')\n",
++      "('priya', 'asha')\n",
++      "('priya', 'ravi')\n",
++      "('priya', 'meera')\n",
++      "('priya', 'dev')\n",
++      "Total Ordered Pairs: 20\n",
++      "\n",
++      "3. Shirt Combinations:\n",
++      "('Red', 'M')\n",
++      "('Red', 'L')\n",
++      "('Blue', 'M')\n",
++      "('Blue', 'L')\n",
++      "('Black', 'M')\n",
++      "('Black', 'L')\n",
++      "Total Shirt Combinations: 6\n",
++      "\n",
++      "4. All Feature Subsets:\n",
++      "()\n",
++      "('Age',)\n",
++      "('Salary',)\n",
++      "('Experience',)\n",
++      "('Education',)\n",
++      "('Age', 'Salary')\n",
++      "('Age', 'Experience')\n",
++      "('Age', 'Education')\n",
++      "('Salary', 'Experience')\n",
++      "('Salary', 'Education')\n",
++      "('Experience', 'Education')\n",
++      "('Age', 'Salary', 'Experience')\n",
++      "('Age', 'Salary', 'Education')\n",
++      "('Age', 'Experience', 'Education')\n",
++      "('Salary', 'Experience', 'Education')\n",
++      "('Age', 'Salary', 'Experience', 'Education')\n",
++      "Total Feature Subsets: 16\n"
++     ]
++    }
++   ],
++   "source": [
++    "\n",
++    "from itertools import combinations, permutations, product\n",
++    "\n",
++    "# 1. Generate every possible pair of 5 students\n",
++    "\n",
++    "students = [\"asha\", \"ravi\", \"meera\", \"dev\", \"priya\"]\n",
++    "\n",
++    "pairs = list(combinations(students, 2))\n",
++    "\n",
++    "print(\"1. Student Combinations:\")\n",
++    "for pair in pairs:\n",
++    "    print(pair)\n",
++    "\n",
++    "print(\"Total Pairs:\", len(pairs))\n",
++    "\n",
++    "\n",
++    "# 2. Calculate combinations formula\n",
++    "\n",
++    "# Formula: nCr = n! / (r! * (n-r)!)\n",
++    "\n",
++    "# 5C2 = 5! / (2! * 3!)\n",
++    "#     = 120 / (2 * 6)\n",
++    "#     = 10\n",
++    "\n",
++    "print(\"Formula Result: 10\")\n",
++    "\n",
++    "\n",
++    "# 3. Generate ordered pairs using permutations\n",
++    "\n",
++    "ordered_pairs = list(permutations(students, 2))\n",
++    "\n",
++    "print(\"\\n2. Student Permutations:\")\n",
++    "for pair in ordered_pairs:\n",
++    "    print(pair)\n",
++    "\n",
++    "print(\"Total Ordered Pairs:\", len(ordered_pairs))\n",
++    "\n",
++    "# Permutations give 20 pairs because order matters.\n",
++    "# Combinations give 10 pairs because order does not matter.\n",
++    "\n",
++    "\n",
++    "# 4. Generate shirt combinations using product\n",
++    "\n",
++    "colours = [\"Red\", \"Blue\", \"Black\"]\n",
++    "sizes = [\"M\", \"L\"]\n",
++    "\n",
++    "shirts = list(product(colours, sizes))\n",
++    "\n",
++    "print(\"\\n3. Shirt Combinations:\")\n",
++    "\n",
++    "for shirt in shirts:\n",
++    "    print(shirt)\n",
++    "\n",
++    "print(\"Total Shirt Combinations:\", len(shirts))\n",
++    "\n",
++    "\n",
++    "# 5. Generate all possible feature subsets\n",
++    "\n",
++    "features = [\"Age\", \"Salary\", \"Experience\", \"Education\"]\n",
++    "\n",
++    "all_subsets = []\n",
++    "\n",
++    "for r in range(len(features) + 1):\n",
++    "    all_subsets.extend(combinations(features, r))\n",
++    "\n",
++    "print(\"\\n4. All Feature Subsets:\")\n",
++    "\n",
++    "for subset in all_subsets:\n",
++    "    print(subset)\n",
++    "\n",
++    "print(\"Total Feature Subsets:\", len(all_subsets))\n",
++    "\n",
++    "# I prefer combinations because feature order\n",
++    "# does not matter in feature selection.\n"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "01ba12be",
++   "metadata": {},
++   "source": [
++    "TASK 04\n",
++    "Email extraction with regex\n",
++    "The third named task. Messy real-world text, structure pulled out of it.\n",
++    "What to do\n",
++    "• Take the messy text block below (type it out, do not shorten it).\n",
++    "• Extract every email address using re.findall.\n",
++    "• Test your pattern against the awkward cases: dots in the name, plus signs, subdomains, and the two traps on\n",
++    "the last line.\n",
++    "• Extract every phone number too. Indian formats vary — handle at least two.\n",
++    "• Use a capture group to split each email into username and domain separately.\n",
++    "• Count how many emails belong to each domain using Counter."
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 34,
++   "id": "18f06194",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "1. Extracted Emails:\n",
++      "['asha.sharma@codetrade.io', 'ravi_k99@gmail.com', 'meera.p+work@company.co.in', 'dev@sub.domain.example.org']\n",
++      "Total Emails: 4\n",
++      "\n",
++      "2. Extracted Phone Numbers:\n",
++      "['022-2555-1234', '+91 98765 43210']\n",
++      "\n",
++      "3. Username and Domain:\n",
++      "Username: asha.sharma | Domain: codetrade.io\n",
++      "Username: ravi_k99 | Domain: gmail.com\n",
++      "Username: meera.p+work | Domain: company.co.in\n",
++      "Username: dev | Domain: sub.domain.example.org\n",
++      "\n",
++      "4. Email Count by Domain:\n",
++      "Counter({'codetrade.io': 1, 'gmail.com': 1, 'company.co.in': 1, 'sub.domain.example.org': 1})\n"
++     ]
++    }
++   ],
++   "source": [
++    "\n",
++    "import re\n",
++    "from collections import Counter\n",
++    "\n",
++    "text = '''\n",
++    "asha.sharma@codetrade.io wrote to ravi_k99@gmail.com\n",
++    "meera.p+work@company.co.in, phone 022-2555-1234\n",
++    "dev@sub.domain.example.org and +91 98765 43210\n",
++    "not.an.email@ nor @nothing.com -- watch these\n",
++    "'''\n",
++    "\n",
++    "# 1. Extract all valid email addresses\n",
++    "email_pattern = r'\\b[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}\\b'\n",
++    "\n",
++    "emails = re.findall(email_pattern, text)\n",
++    "\n",
++    "print(\"1. Extracted Emails:\")\n",
++    "print(emails)\n",
++    "print(\"Total Emails:\", len(emails))\n",
++    "\n",
++    "\n",
++    "# 2. Extract phone numbers\n",
++    "phone_pattern = r'(?:\\+91\\s?)?\\d{5}\\s?\\d{5}|\\b\\d{3}-\\d{4}-\\d{4}\\b'\n",
++    "\n",
++    "phones = re.findall(phone_pattern, text)\n",
++    "\n",
++    "print(\"\\n2. Extracted Phone Numbers:\")\n",
++    "print(phones)\n",
++    "\n",
++    "\n",
++    "# 3. Split emails into username and domain using capture groups\n",
++    "split_pattern = r'\\b([A-Za-z0-9._%+-]+)@((?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,})\\b'\n",
++    "\n",
++    "email_parts = re.findall(split_pattern, text)\n",
++    "\n",
++    "print(\"\\n3. Username and Domain:\")\n",
++    "for username, domain in email_parts:\n",
++    "    print(\"Username:\", username, \"| Domain:\", domain)\n",
++    "\n",
++    "\n",
++    "# 4. Count emails by domain\n",
++    "domains = [domain for username, domain in email_parts]\n",
++    "\n",
++    "domain_counts = Counter(domains)\n",
++    "\n",
++    "print(\"\\n4. Email Count by Domain:\")\n",
++    "print(domain_counts)\n"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "651bdebb",
++   "metadata": {},
++   "source": [
++    "Part C — put it together TASK 05\n",
++    "collections bake-off\n",
++    "Four tools, four problems. Pick the right one each time.\n",
++    "What to do\n",
++    "• defaultdict: given a list of (department, employee) tuples, group employees by department. No KeyError\n",
++    "checks allowed.\n",
++    "• namedtuple: rewrite a list of (name, age, city) tuples as namedtuples. Show why p.city beats p[2].\n",
++    "• deque: implement a 'last 5 searches' history. When a 6th arrives, the oldest drops off automatically.\n",
++    "• Counter: given two texts, find the words common to both, and which words appear in one but not the other.\n",
++    "• For the deque task, find the parameter that makes the dropping automatic. You do not need to write that logic\n",
++    "yourself."
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 35,
++   "id": "8aba0249",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "1. Employees by Department:\n",
++      "IT : ['Asha', 'Meera', 'Karan']\n",
++      "HR : ['Ravi', 'Priya']\n",
++      "Finance : ['Dev']\n",
++      "\n",
++      "2. Namedtuple Details:\n",
++      "Name: Asha\n",
++      "Age: 22\n",
++      "City: Ahmedabad\n",
++      "Using index: Ahmedabad\n",
++      "Name: Ravi\n",
++      "Age: 24\n",
++      "City: Surat\n",
++      "Using index: Surat\n",
++      "Name: Meera\n",
++      "Age: 23\n",
++      "City: Vadodara\n",
++      "Using index: Vadodara\n",
++      "Added: Python -> ['Python']\n",
++      "Added: FastAPI -> ['Python', 'FastAPI']\n",
++      "Added: Machine Learning -> ['Python', 'FastAPI', 'Machine Learning']\n",
++      "Added: Pandas -> ['Python', 'FastAPI', 'Machine Learning', 'Pandas']\n",
++      "Added: NumPy -> ['Python', 'FastAPI', 'Machine Learning', 'Pandas', 'NumPy']\n",
++      "Added: Deep Learning -> ['FastAPI', 'Machine Learning', 'Pandas', 'NumPy', 'Deep Learning']\n",
++      "\n",
++      "3. Last 5 Searches:\n",
++      "['FastAPI', 'Machine Learning', 'Pandas', 'NumPy', 'Deep Learning']\n",
++      "\n",
++      "4. Counter Results:\n",
++      "Text 1: Counter({'python': 2, 'is': 2, 'easy': 1, 'and': 1, 'powerful': 1})\n",
++      "Text 2: Counter({'python': 1, 'is': 1, 'powerful': 1, 'and': 1, 'useful': 1})\n",
++      "Common Words: Counter({'python': 1, 'is': 1, 'and': 1, 'powerful': 1})\n",
++      "Only in Text 1: Counter({'python': 1, 'is': 1, 'easy': 1})\n",
++      "Only in Text 2: Counter({'useful': 1})\n",
++      "\n",
++      "Counter Arithmetic:\n",
++      "Addition: Counter({'python': 3, 'is': 3, 'and': 2, 'powerful': 2, 'easy': 1, 'useful': 1})\n",
++      "Intersection: Counter({'python': 1, 'is': 1, 'and': 1, 'powerful': 1})\n",
++      "Union: Counter({'python': 2, 'is': 2, 'easy': 1, 'and': 1, 'powerful': 1, 'useful': 1})\n",
++      "Difference: Counter({'python': 1, 'is': 1, 'easy': 1})\n"
++     ]
++    }
++   ],
++   "source": [
++    "\n",
++    "from collections import defaultdict, namedtuple, deque, Counter\n",
++    "import re\n",
++    "\n",
++    "# 1. defaultdict: Group employees by department\n",
++    "\n",
++    "employees = [\n",
++    "    (\"IT\", \"Asha\"),\n",
++    "    (\"HR\", \"Ravi\"),\n",
++    "    (\"IT\", \"Meera\"),\n",
++    "    (\"Finance\", \"Dev\"),\n",
++    "    (\"HR\", \"Priya\"),\n",
++    "    (\"IT\", \"Karan\")\n",
++    "]\n",
++    "\n",
++    "department_groups = defaultdict(list)\n",
++    "\n",
++    "for department, employee in employees:\n",
++    "    department_groups[department].append(employee)\n",
++    "\n",
++    "print(\"1. Employees by Department:\")\n",
++    "for department, names in department_groups.items():\n",
++    "    print(department, \":\", names)\n",
++    "\n",
++    "\n",
++    "# 2. namedtuple: Store employee details\n",
++    "\n",
++    "Person = namedtuple(\"Person\", [\"name\", \"age\", \"city\"])\n",
++    "\n",
++    "people = [\n",
++    "    (\"Asha\", 22, \"Ahmedabad\"),\n",
++    "    (\"Ravi\", 24, \"Surat\"),\n",
++    "    (\"Meera\", 23, \"Vadodara\")\n",
++    "]\n",
++    "\n",
++    "persons = [Person(name, age, city) for name, age, city in people]\n",
++    "\n",
++    "print(\"\\n2. Namedtuple Details:\")\n",
++    "for p in persons:\n",
++    "    print(\"Name:\", p.name)\n",
++    "    print(\"Age:\", p.age)\n",
++    "    print(\"City:\", p.city)\n",
++    "    print(\"Using index:\", p[2])\n",
++    "\n",
++    "\n",
++    "# 3. deque: Last 5 searches history\n",
++    "\n",
++    "history = deque(maxlen=5)\n",
++    "\n",
++    "searches = [\n",
++    "    \"Python\",\n",
++    "    \"FastAPI\",\n",
++    "    \"Machine Learning\",\n",
++    "    \"Pandas\",\n",
++    "    \"NumPy\",\n",
++    "    \"Deep Learning\"\n",
++    "]\n",
++    "\n",
++    "for search in searches:\n",
++    "    history.append(search)\n",
++    "    print(\"Added:\", search, \"->\", list(history))\n",
++    "\n",
++    "print(\"\\n3. Last 5 Searches:\")\n",
++    "print(list(history))\n",
++    "\n",
++    "\n",
++    "# 4. Counter: Compare two texts\n",
++    "\n",
++    "text1 = \"Python is easy and Python is powerful\"\n",
++    "text2 = \"Python is powerful and useful\"\n",
++    "\n",
++    "words1 = re.findall(r\"\\b[a-z]+\\b\", text1.lower())\n",
++    "words2 = re.findall(r\"\\b[a-z]+\\b\", text2.lower())\n",
++    "\n",
++    "c1 = Counter(words1)\n",
++    "c2 = Counter(words2)\n",
++    "\n",
++    "# Words common in both texts\n",
++    "common_words = c1 & c2\n",
++    "\n",
++    "# Words that appear in only one text\n",
++    "only_text1 = c1 - c2\n",
++    "only_text2 = c2 - c1\n",
++    "\n",
++    "print(\"\\n4. Counter Results:\")\n",
++    "print(\"Text 1:\", c1)\n",
++    "print(\"Text 2:\", c2)\n",
++    "print(\"Common Words:\", common_words)\n",
++    "print(\"Only in Text 1:\", only_text1)\n",
++    "print(\"Only in Text 2:\", only_text2)\n",
++    "\n",
++    "# Other Counter operations\n",
++    "print(\"\\nCounter Arithmetic:\")\n",
++    "print(\"Addition:\", c1 + c2)\n",
++    "print(\"Intersection:\", c1 & c2)\n",
++    "print(\"Union:\", c1 | c2)\n",
++    "print(\"Difference:\", c1 - c2)\n"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "d731a1de",
++   "metadata": {},
++   "source": [
++    "    TASK 06\n",
++    "Parse a real log file\n",
++    "Everything from today, on one realistic problem. This is what data cleaning actually looks like.\n",
++    "What to do\n",
++    "• Generate a log file of 200+ lines. Format: YYYY-MM-DD HH:MM:SS LEVEL message. Vary the levels (INFO,\n",
++    "WARN, ERROR) and the hours.\n",
++    "• Parse each line with a regex using capture groups for timestamp, level, and message.\n",
++    "• Convert the timestamp string into a real datetime object.\n",
++    "• Count how many entries there are per level.\n",
++    "• Find the busiest hour of the day.\n",
++    "• Find the most frequently repeated ERROR message.\n",
++    "• Group entries by level using defaultdict.\n",
++    "• Bonus: find the longest gap between two consecutive ERROR entries."
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 1,
++   "id": "af42d36c",
++   "metadata": {},
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "Entries per level: Counter({'ERROR': 90, 'WARN': 85, 'INFO': 75})\n",
++      "Busiest hour: [(7, 15)]\n",
++      "Most repeated ERROR: [('Database failed', 62)]\n",
++      "\n",
++      "Grouped logs:\n",
++      "WARN 85\n",
++      "INFO 75\n",
++      "ERROR 90\n",
++      "Longest ERROR gap: 1:29:06\n"
++     ]
++    }
++   ],
++   "source": [
++    "\n",
++    "import re\n",
++    "import random\n",
++    "from collections import Counter, defaultdict\n",
++    "from datetime import datetime, timedelta\n",
++    "\n",
++    "# Generate 250 log lines\n",
++    "levels = [\"INFO\", \"WARN\", \"ERROR\"]\n",
++    "\n",
++    "messages = {\n",
++    "    \"INFO\": [\"User login\", \"Server started\", \"Data saved\"],\n",
++    "    \"WARN\": [\"Low memory\", \"Slow response\"],\n",
++    "    \"ERROR\": [\"Database failed\", \"File not found\", \"Database failed\"]\n",
++    "}\n",
++    "\n",
++    "lines = []\n",
++    "\n",
++    "for i in range(250):\n",
++    "    time = datetime(2026, 12, 23) + timedelta(\n",
++    "        seconds=random.randint(0, 86399)\n",
++    "    )\n",
++    "\n",
++    "    level = random.choice(levels)\n",
++    "    msg = random.choice(messages[level])\n",
++    "\n",
++    "    lines.append(\n",
++    "        f\"{time.strftime('%Y-%m-%d %H:%M:%S')} {level} {msg}\"\n",
++    "    )\n",
++    "\n",
++    "lines.sort()\n",
++    "\n",
++    "# Save log file\n",
++    "with open(\"app.log\", \"w\") as file:\n",
++    "    file.write(\"\\n\".join(lines))\n",
++    "\n",
++    "# Regex pattern\n",
++    "pattern = r\"(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\\s+(\\w+)\\s+(.*)\"\n",
++    "\n",
++    "level_count = Counter()\n",
++    "hour_count = Counter()\n",
++    "grouped_logs = defaultdict(list)\n",
++    "error_messages = Counter()\n",
++    "error_times = []\n",
++    "\n",
++    "# Parse log lines\n",
++    "for line in lines:\n",
++    "    m = re.match(pattern, line)\n",
++    "\n",
++    "    if m:\n",
++    "        ts, level, msg = m.groups()\n",
++    "\n",
++    "        # Convert string to datetime\n",
++    "        ts = datetime.strptime(ts, \"%Y-%m-%d %H:%M:%S\")\n",
++    "\n",
++    "        # Count levels\n",
++    "        level_count[level] += 1\n",
++    "\n",
++    "        # Count hours\n",
++    "        hour_count[ts.hour] += 1\n",
++    "\n",
++    "        # Group by level\n",
++    "        grouped_logs[level].append(msg)\n",
++    "\n",
++    "        # ERROR messages\n",
++    "        if level == \"ERROR\":\n",
++    "            error_messages[msg] += 1\n",
++    "            error_times.append(ts)\n",
++    "\n",
++    "# Display results\n",
++    "print(\"Entries per level:\", level_count)\n",
++    "\n",
++    "print(\"Busiest hour:\", hour_count.most_common(1))\n",
++    "\n",
++    "print(\"Most repeated ERROR:\", error_messages.most_common(1))\n",
++    "\n",
++    "print(\"\\nGrouped logs:\")\n",
++    "for level, entries in grouped_logs.items():\n",
++    "    print(level, len(entries))\n",
++    "\n",
++    "# Bonus: Longest gap between errors\n",
++    "if len(error_times) >= 2:\n",
++    "    error_times.sort()\n",
++    "\n",
++    "    gaps = [\n",
++    "        error_times[i] - error_times[i - 1]\n",
++    "        for i in range(1, len(error_times))\n",
++    "    ]\n",
++    "\n",
++    "    print(\"Longest ERROR gap:\", max(gaps))\n",
++    "else:\n",
++    "    print(\"Not enough ERROR entries\")\n"
++   ]
++  }
++ ],
++ "metadata": {
++  "kernelspec": {
++   "display_name": ".venv (3.11.x)",
++   "language": "python",
++   "name": "python3"
++  },
++  "language_info": {
++   "codemirror_mode": {
++    "name": "ipython",
++    "version": 3
++   },
++   "file_extension": ".py",
++   "mimetype": "text/x-python",
++   "name": "python",
++   "nbconvert_exporter": "python",
++   "pygments_lexer": "ipython3",
++   "version": "3.11.18"
++  }
++ },
++ "nbformat": 4,
++ "nbformat_minor": 5
++}
+diff --git a/Day03_Task/Extra/app.log b/Day03_Task/Extra/app.log
+new file mode 100644
+index 0000000..3ed9f61
+--- /dev/null
++++ b/Day03_Task/Extra/app.log
+@@ -0,0 +1,250 @@
++2026-12-23 10:00:00 ERROR Database connection failed
++2026-12-23 10:01:00 ERROR Database connection failed
++2026-12-23 10:02:00 ERROR Database connection failed
++2026-12-23 10:03:00 ERROR Database connection failed
++2026-12-23 10:04:00 ERROR Database connection failed
++2026-12-23 10:05:00 ERROR Database connection failed
++2026-12-23 10:06:00 ERROR Database connection failed
++2026-12-23 10:07:00 ERROR Database connection failed
++2026-12-23 10:08:00 ERROR Database connection failed
++2026-12-23 10:09:00 ERROR Database connection failed
++2026-12-23 10:10:00 ERROR Database connection failed
++2026-12-23 10:11:00 ERROR Database connection failed
++2026-12-23 10:12:00 ERROR Database connection failed
++2026-12-23 10:13:00 ERROR Database connection failed
++2026-12-23 10:14:00 ERROR Database connection failed
++2026-12-23 10:15:00 ERROR Database connection failed
++2026-12-23 10:16:00 ERROR Database connection failed
++2026-12-23 10:17:00 ERROR Database connection failed
++2026-12-23 10:18:00 ERROR Database connection failed
++2026-12-23 10:19:00 ERROR Database connection failed
++2026-12-23 10:20:00 ERROR Database connection failed
++2026-12-23 10:21:00 ERROR Database connection failed
++2026-12-23 10:22:00 ERROR Database connection failed
++2026-12-23 10:23:00 ERROR Database connection failed
++2026-12-23 10:24:00 ERROR Database connection failed
++2026-12-23 10:25:00 ERROR Database connection failed
++2026-12-23 10:26:00 ERROR Database connection failed
++2026-12-23 10:27:00 ERROR Database connection failed
++2026-12-23 10:28:00 ERROR Database connection failed
++2026-12-23 10:29:00 ERROR Database connection failed
++2026-12-23 10:30:00 ERROR Database connection failed
++2026-12-23 10:31:00 ERROR Database connection failed
++2026-12-23 10:32:00 ERROR Database connection failed
++2026-12-23 10:33:00 ERROR Database connection failed
++2026-12-23 10:34:00 ERROR Database connection failed
++2026-12-23 10:35:00 ERROR Database connection failed
++2026-12-23 10:36:00 ERROR Database connection failed
++2026-12-23 10:37:00 ERROR Database connection failed
++2026-12-23 10:38:00 ERROR Database connection failed
++2026-12-23 10:39:00 ERROR Database connection failed
++2026-12-23 10:40:00 ERROR Database connection failed
++2026-12-23 10:41:00 ERROR Database connection failed
++2026-12-23 10:42:00 ERROR Database connection failed
++2026-12-23 10:43:00 ERROR Database connection failed
++2026-12-23 10:44:00 ERROR Database connection failed
++2026-12-23 10:45:00 ERROR Database connection failed
++2026-12-23 10:46:00 ERROR Database connection failed
++2026-12-23 10:47:00 ERROR Database connection failed
++2026-12-23 10:48:00 ERROR Database connection failed
++2026-12-23 10:49:00 ERROR Database connection failed
++2026-12-23 10:50:00 ERROR Database connection failed
++2026-12-23 10:51:00 ERROR Database connection failed
++2026-12-23 10:52:00 ERROR Database connection failed
++2026-12-23 10:53:00 ERROR Database connection failed
++2026-12-23 10:54:00 ERROR Database connection failed
++2026-12-23 10:55:00 ERROR Database connection failed
++2026-12-23 10:56:00 ERROR Database connection failed
++2026-12-23 10:57:00 ERROR Database connection failed
++2026-12-23 10:58:00 ERROR Database connection failed
++2026-12-23 10:59:00 ERROR Database connection failed
++2026-12-23 10:00:00 ERROR Database connection failed
++2026-12-23 10:01:00 ERROR Database connection failed
++2026-12-23 10:02:00 ERROR Database connection failed
++2026-12-23 10:03:00 ERROR Database connection failed
++2026-12-23 10:04:00 ERROR Database connection failed
++2026-12-23 10:05:00 ERROR Database connection failed
++2026-12-23 10:06:00 ERROR Database connection failed
++2026-12-23 10:07:00 ERROR Database connection failed
++2026-12-23 10:08:00 ERROR Database connection failed
++2026-12-23 10:09:00 ERROR Database connection failed
++2026-12-23 10:10:00 ERROR Database connection failed
++2026-12-23 10:11:00 ERROR Database connection failed
++2026-12-23 10:12:00 ERROR Database connection failed
++2026-12-23 10:13:00 ERROR Database connection failed
++2026-12-23 10:14:00 ERROR Database connection failed
++2026-12-23 10:15:00 ERROR Database connection failed
++2026-12-23 10:16:00 ERROR Database connection failed
++2026-12-23 10:17:00 ERROR Database connection failed
++2026-12-23 10:18:00 ERROR Database connection failed
++2026-12-23 10:19:00 ERROR Database connection failed
++2026-12-23 10:20:00 ERROR Database connection failed
++2026-12-23 10:21:00 ERROR Database connection failed
++2026-12-23 10:22:00 ERROR Database connection failed
++2026-12-23 10:23:00 ERROR Database connection failed
++2026-12-23 10:24:00 ERROR Database connection failed
++2026-12-23 10:25:00 ERROR Database connection failed
++2026-12-23 10:26:00 ERROR Database connection failed
++2026-12-23 10:27:00 ERROR Database connection failed
++2026-12-23 10:28:00 ERROR Database connection failed
++2026-12-23 10:29:00 ERROR Database connection failed
++2026-12-23 10:30:00 ERROR Database connection failed
++2026-12-23 10:31:00 ERROR Database connection failed
++2026-12-23 10:32:00 ERROR Database connection failed
++2026-12-23 10:33:00 ERROR Database connection failed
++2026-12-23 10:34:00 ERROR Database connection failed
++2026-12-23 10:35:00 ERROR Database connection failed
++2026-12-23 10:36:00 ERROR Database connection failed
++2026-12-23 10:37:00 ERROR Database connection failed
++2026-12-23 10:38:00 ERROR Database connection failed
++2026-12-23 10:39:00 ERROR Database connection failed
++2026-12-23 10:40:00 ERROR Database connection failed
++2026-12-23 10:41:00 ERROR Database connection failed
++2026-12-23 10:42:00 ERROR Database connection failed
++2026-12-23 10:43:00 ERROR Database connection failed
++2026-12-23 10:44:00 ERROR Database connection failed
++2026-12-23 10:45:00 ERROR Database connection failed
++2026-12-23 10:46:00 ERROR Database connection failed
++2026-12-23 10:47:00 ERROR Database connection failed
++2026-12-23 10:48:00 ERROR Database connection failed
++2026-12-23 10:49:00 ERROR Database connection failed
++2026-12-23 10:50:00 ERROR Database connection failed
++2026-12-23 10:51:00 ERROR Database connection failed
++2026-12-23 10:52:00 ERROR Database connection failed
++2026-12-23 10:53:00 ERROR Database connection failed
++2026-12-23 10:54:00 ERROR Database connection failed
++2026-12-23 10:55:00 ERROR Database connection failed
++2026-12-23 10:56:00 ERROR Database connection failed
++2026-12-23 10:57:00 ERROR Database connection failed
++2026-12-23 10:58:00 ERROR Database connection failed
++2026-12-23 10:59:00 ERROR Database connection failed
++2026-12-23 10:00:00 ERROR Database connection failed
++2026-12-23 10:01:00 ERROR Database connection failed
++2026-12-23 10:02:00 ERROR Database connection failed
++2026-12-23 10:03:00 ERROR Database connection failed
++2026-12-23 10:04:00 ERROR Database connection failed
++2026-12-23 10:05:00 ERROR Database connection failed
++2026-12-23 10:06:00 ERROR Database connection failed
++2026-12-23 10:07:00 ERROR Database connection failed
++2026-12-23 10:08:00 ERROR Database connection failed
++2026-12-23 10:09:00 ERROR Database connection failed
++2026-12-23 10:10:00 ERROR Database connection failed
++2026-12-23 10:11:00 ERROR Database connection failed
++2026-12-23 10:12:00 ERROR Database connection failed
++2026-12-23 10:13:00 ERROR Database connection failed
++2026-12-23 10:14:00 ERROR Database connection failed
++2026-12-23 10:15:00 ERROR Database connection failed
++2026-12-23 10:16:00 ERROR Database connection failed
++2026-12-23 10:17:00 ERROR Database connection failed
++2026-12-23 10:18:00 ERROR Database connection failed
++2026-12-23 10:19:00 ERROR Database connection failed
++2026-12-23 10:20:00 ERROR Database connection failed
++2026-12-23 10:21:00 ERROR Database connection failed
++2026-12-23 10:22:00 ERROR Database connection failed
++2026-12-23 10:23:00 ERROR Database connection failed
++2026-12-23 10:24:00 ERROR Database connection failed
++2026-12-23 10:25:00 ERROR Database connection failed
++2026-12-23 10:26:00 ERROR Database connection failed
++2026-12-23 10:27:00 ERROR Database connection failed
++2026-12-23 10:28:00 ERROR Database connection failed
++2026-12-23 10:29:00 ERROR Database connection failed
++2026-12-23 10:30:00 ERROR Database connection failed
++2026-12-23 10:31:00 ERROR Database connection failed
++2026-12-23 10:32:00 ERROR Database connection failed
++2026-12-23 10:33:00 ERROR Database connection failed
++2026-12-23 10:34:00 ERROR Database connection failed
++2026-12-23 10:35:00 ERROR Database connection failed
++2026-12-23 10:36:00 ERROR Database connection failed
++2026-12-23 10:37:00 ERROR Database connection failed
++2026-12-23 10:38:00 ERROR Database connection failed
++2026-12-23 10:39:00 ERROR Database connection failed
++2026-12-23 10:40:00 ERROR Database connection failed
++2026-12-23 10:41:00 ERROR Database connection failed
++2026-12-23 10:42:00 ERROR Database connection failed
++2026-12-23 10:43:00 ERROR Database connection failed
++2026-12-23 10:44:00 ERROR Database connection failed
++2026-12-23 10:45:00 ERROR Database connection failed
++2026-12-23 10:46:00 ERROR Database connection failed
++2026-12-23 10:47:00 ERROR Database connection failed
++2026-12-23 10:48:00 ERROR Database connection failed
++2026-12-23 10:49:00 ERROR Database connection failed
++2026-12-23 10:50:00 ERROR Database connection failed
++2026-12-23 10:51:00 ERROR Database connection failed
++2026-12-23 10:52:00 ERROR Database connection failed
++2026-12-23 10:53:00 ERROR Database connection failed
++2026-12-23 10:54:00 ERROR Database connection failed
++2026-12-23 10:55:00 ERROR Database connection failed
++2026-12-23 10:56:00 ERROR Database connection failed
++2026-12-23 10:57:00 ERROR Database connection failed
++2026-12-23 10:58:00 ERROR Database connection failed
++2026-12-23 10:59:00 ERROR Database connection failed
++2026-12-23 10:00:00 ERROR Database connection failed
++2026-12-23 10:01:00 ERROR Database connection failed
++2026-12-23 10:02:00 ERROR Database connection failed
++2026-12-23 10:03:00 ERROR Database connection failed
++2026-12-23 10:04:00 ERROR Database connection failed
++2026-12-23 10:05:00 ERROR Database connection failed
++2026-12-23 10:06:00 ERROR Database connection failed
++2026-12-23 10:07:00 ERROR Database connection failed
++2026-12-23 10:08:00 ERROR Database connection failed
++2026-12-23 10:09:00 ERROR Database connection failed
++2026-12-23 10:10:00 ERROR Database connection failed
++2026-12-23 10:11:00 ERROR Database connection failed
++2026-12-23 10:12:00 ERROR Database connection failed
++2026-12-23 10:13:00 ERROR Database connection failed
++2026-12-23 10:14:00 ERROR Database connection failed
++2026-12-23 10:15:00 ERROR Database connection failed
++2026-12-23 10:16:00 ERROR Database connection failed
++2026-12-23 10:17:00 ERROR Database connection failed
++2026-12-23 10:18:00 ERROR Database connection failed
++2026-12-23 10:19:00 ERROR Database connection failed
++2026-12-23 10:20:00 ERROR Database connection failed
++2026-12-23 10:21:00 ERROR Database connection failed
++2026-12-23 10:22:00 ERROR Database connection failed
++2026-12-23 10:23:00 ERROR Database connection failed
++2026-12-23 10:24:00 ERROR Database connection failed
++2026-12-23 10:25:00 ERROR Database connection failed
++2026-12-23 10:26:00 ERROR Database connection failed
++2026-12-23 10:27:00 ERROR Database connection failed
++2026-12-23 10:28:00 ERROR Database connection failed
++2026-12-23 10:29:00 ERROR Database connection failed
++2026-12-23 10:30:00 ERROR Database connection failed
++2026-12-23 10:31:00 ERROR Database connection failed
++2026-12-23 10:32:00 ERROR Database connection failed
++2026-12-23 10:33:00 ERROR Database connection failed
++2026-12-23 10:34:00 ERROR Database connection failed
++2026-12-23 10:35:00 ERROR Database connection failed
++2026-12-23 10:36:00 ERROR Database connection failed
++2026-12-23 10:37:00 ERROR Database connection failed
++2026-12-23 10:38:00 ERROR Database connection failed
++2026-12-23 10:39:00 ERROR Database connection failed
++2026-12-23 10:40:00 ERROR Database connection failed
++2026-12-23 10:41:00 ERROR Database connection failed
++2026-12-23 10:42:00 ERROR Database connection failed
++2026-12-23 10:43:00 ERROR Database connection failed
++2026-12-23 10:44:00 ERROR Database connection failed
++2026-12-23 10:45:00 ERROR Database connection failed
++2026-12-23 10:46:00 ERROR Database connection failed
++2026-12-23 10:47:00 ERROR Database connection failed
++2026-12-23 10:48:00 ERROR Database connection failed
++2026-12-23 10:49:00 ERROR Database connection failed
++2026-12-23 10:50:00 ERROR Database connection failed
++2026-12-23 10:51:00 ERROR Database connection failed
++2026-12-23 10:52:00 ERROR Database connection failed
++2026-12-23 10:53:00 ERROR Database connection failed
++2026-12-23 10:54:00 ERROR Database connection failed
++2026-12-23 10:55:00 ERROR Database connection failed
++2026-12-23 10:56:00 ERROR Database connection failed
++2026-12-23 10:57:00 ERROR Database connection failed
++2026-12-23 10:58:00 ERROR Database connection failed
++2026-12-23 10:59:00 ERROR Database connection failed
++2026-12-23 10:00:00 ERROR Database connection failed
++2026-12-23 10:01:00 ERROR Database connection failed
++2026-12-23 10:02:00 ERROR Database connection failed
++2026-12-23 10:03:00 ERROR Database connection failed
++2026-12-23 10:04:00 ERROR Database connection failed
++2026-12-23 10:05:00 ERROR Database connection failed
++2026-12-23 10:06:00 ERROR Database connection failed
++2026-12-23 10:07:00 ERROR Database connection failed
++2026-12-23 10:08:00 ERROR Database connection failed
++2026-12-23 10:09:00 ERROR Database connection failed
+diff --git a/Day03_Task/Extra/scretch_tasks.py b/Day03_Task/Extra/scretch_tasks.py
+new file mode 100644
+index 0000000..41b5357
+--- /dev/null
++++ b/Day03_Task/Extra/scretch_tasks.py
+@@ -0,0 +1,112 @@
++
++import re
++import time
++from functools import lru_cache, partial
++from itertools import groupby
++
++# Create app.log if it does not exist
++import os
++
++if not os.path.exists("app.log"):
++    with open("app.log", "w") as file:
++        for i in range(250):
++            file.write(
++                f"2026-12-23 10:{i % 60:02d}:00 ERROR Database connection failed\n"
++            )
++# TASK 1: Chain Generators
++
++print("\nTASK 1: Chain Generators")
++
++def read_logs():
++    with open("app.log", "r") as file:
++        for line in file:
++            print("Reading line...")
++            yield line.strip()
++
++errors = (line for line in read_logs() if "ERROR" in line)
++
++messages = (
++    line.split("ERROR", 1)[1].strip()
++    for line in errors
++)
++
++for msg in messages:
++    print("Error message:", msg)
++
++
++# TASK 2: lru_cache Fibonacci
++
++print("\nTASK 2: lru_cache")
++
++def fib_slow(n):
++    if n <= 1:
++        return n
++    return fib_slow(n - 1) + fib_slow(n - 2)
++
++
++@lru_cache(maxsize=None)
++def fib_fast(n):
++    if n <= 1:
++        return n
++    return fib_fast(n - 1) + fib_fast(n - 2)
++
++
++start = time.time()
++print("Without cache:", fib_slow(35))
++print("Time:", time.time() - start)
++
++start = time.time()
++print("With cache:", fib_fast(35))
++print("Time:", time.time() - start)
++
++
++# TASK 3: Indian Phone Number Validation
++
++print("\nTASK 3: Phone Number Validation")
++
++pattern = r"^[6-9]\d{9}$"
++
++numbers = [
++    "9876543210",
++    "8765432109",
++    "7654321098",
++    "+919876543210",
++    "09876543210",
++    "98765-43210"
++]
++
++for number in numbers:
++    if re.fullmatch(pattern, number):
++        print("Valid:", number)
++    else:
++        print("Rejected:", number)
++
++
++# TASK 4: itertools.groupby
++
++print("\nTASK 4: Group Logs By Date")
++
++with open("app.log", "r") as file:
++    lines = [line.strip() for line in file if line.strip()]
++
++lines.sort(key=lambda x: x[:10])
++
++for date, entries in groupby(lines, key=lambda x: x[:10]):
++    print("\nDate:", date)
++
++    for entry in entries:
++        print(entry)
++
++
++# TASK 5: functools.partial
++
++print("\nTASK 5: functools.partial")
++
++def multiply(a, b):
++    return a * b
++
++
++double = partial(multiply, 2)
++
++print("Double of 5:", double(5))
++print("Double of 10:", double(10))
+diff --git a/Day03_Task/README.md b/Day03_Task/README.md
+new file mode 100644
+index 0000000..171fed7
+--- /dev/null
++++ b/Day03_Task/README.md
+@@ -0,0 +1,184 @@
++Task 1:
++# Problem 7: is there something in itertools that flattens? (Search: itertools chain)
++from itertools import chain
++
++nested = [[1, 2], [3, 4], [5]]
++
++# Functional version
++out = list(chain.from_iterable(nested))
++
++print(out)
++
++# Problem 10: is there something in itertools for running totals? (Search: itertools accumulate)
++from itertools import accumulate
++
++nums = [1, 2, 3]
++
++# Functional version
++out = list(accumulate(nums))
++
++print(out)
++
++# Problem 5: why does reduce need an import when map and filter do not?
++from functools import reduce
++
++nums = [1, 2, 3, 4, 5]
++
++out = reduce(lambda x, y: x * y, nums)
++
++print(out) 
++
++Task 2:
++1. Strip punctuation: Use string.punctuation with translate() or use re.findall(r'\w+', text) to extract words.
++2. Counter missing word: Counter returns 0 for an unseen word instead of raising KeyError. This makes counting easier. 
++   Python 3.14.8 documentation
++3. Stopwords: Common words such as "the", "a", "and", and "is". We can get stopword lists from NLTK or spaCy.
++
++Task 3:
++
++# TASK 03 – Combinations with itertools
++
++## 1. Combinations vs Permutations
++
++*Combinations:
++- Order does not matter.
++- Example: (Asha, Ravi) and (Ravi, Asha) are considered the same pair.
++- Used when selecting items.
++
++*Permutations:
++- Order matters.
++- Example: (Asha, Ravi) and (Ravi, Asha) are considered different pairs.
++- Used when arranging items.
++
++Permutations produce more results because different arrangements are counted separately.
++
++## 2. Formula for nCr
++
++Combination formula:
++
++`nCr = n! / (r! * (n-r)!)`
++
++For 5 students selecting 2:
++
++`5C2 = 5! / (2! * 3!)`
++
++`= 120 / 12 = 10`
++
++Python output: **10 pairs**
++
++Permutation formula:
++
++`nPr = n! / (n-r)!`
++
++For 5 students selecting 2:
++
++`5P2 = 5! / 3! = 20`
++
++Python output: **20 ordered pairs**
++
++Both Python outputs match the mathematical formulas.
++
++## 3. itertools Powerset
++
++Powerset generates all possible subsets of a given collection, including:
++- Empty subset
++- Single-element subsets
++- Multiple-element subsets
++- Full subset
++
++Python provides a documented powerset recipe using `itertools.chain()` and `itertools.combinations()`.
++
++For 4 features:
++
++`2^4 = 16`
++
++Total possible subsets: **16**
++
++## 4. Practical Applications in AI/ML
++
++Feature selection is used in Machine Learning to select useful features from a dataset.
++
++For example, with four features:
++- Age
++- Salary
++- Experience
++- Education
++
++We can generate all possible feature subsets and compare model performance to identify useful features.
++
++## 5. Final Results
++
++| Task | Expected Output |
++|---|---:|
++| Student combinations | 10 |
++| Student permutations | 20 |
++| Shirt combinations | 6 |
++| Feature subsets | 16 |
++
++# Task 04:
++### 1. Why does every regex pattern start with `r""`? What breaks without it?
++
++The `r` before a string means **raw string** in Python. It tells Python to treat backslashes (`\`) as literal characters instead of interpreting them as escape sequences.
++
++Regular expressions use backslashes for special patterns such as:
++- `\d` – matches digits.
++- `\w` – matches letters, digits and underscores.
++- `\s` – matches whitespace.
++- `\b` – matches a word boundary.
++
++Without `r`, Python may interpret backslashes as its own escape sequences. For example, `"\n"` becomes a newline character instead of the two characters `\` and `n`.
++
++We can write `"\\d+"` without `r`, but `r"\d+"` is shorter and easier to read.
++
++**Conclusion:** Using raw strings makes regex patterns easier to write, understand and maintain.
++
++### 2. What is the difference between `findall()`, `search()` and `match()`?
++
++| Function | Purpose |
++|---|---|
++| `re.findall()` | Returns all matching results in a list. |
++| `re.search()` | Finds the first match anywhere in the string. |
++| `re.match()` | Checks for a match only at the beginning of the string. |
++
++Example:
++
++```python
++import re
++
++text = "Python 123 and Java 456"
++pattern = r"\d+"
++
++print(re.findall(pattern, text))
++# ['123', '456']
++
++print(re.search(pattern, text).group())
++# 123
++
++print(re.match(pattern, text))
++# None
++
++
++# Task 05:
++### 1. What does maxlen do to a deque when it is full?
++`maxlen` sets the maximum size of a deque. When a new item is added to a full deque, the oldest item is automatically removed.
++Example: `deque(maxlen=5)` keeps only the last 5 items.
++
++### 2. What do Counter operations -, & and | mean?
++- `c1 - c2`: Subtracts word counts and keeps only positive counts.
++- `c1 & c2`: Returns common words with minimum counts.
++- `c1 | c2`: Returns words with maximum counts.
++
++### 3. When is namedtuple better than a small class? When is it worse?
++**Better:** When storing simple, fixed data with named fields. It is easy to create and read.
++**Worse:** When we need changeable attributes, custom methods, or complex functionality. A class is better for these situations.
++
++# Task 06:
++1. Why re.match() rather than re.search()? Does it matter for this pattern?
++- re.match() checks the pattern from the beginning of the string, while re.search() searches anywhere in the string. Here, re.match() is suitable because every log line starts with a timestamp.
++
++2. What does strptime() need to know about your timestamp format?
++- strptime() needs the timestamp string and its format. It converts a string into a datetime object.
++
++3. For the bonus: subtracting two datetimes gives you what type? What can you do with it?
++- Subtracting two datetime objects gives a timedelta object. We can use it to calculate the time difference in days, seconds, or hours
++
+diff --git a/Day03_Task/app.log b/Day03_Task/app.log
+new file mode 100644
+index 0000000..522ae84
+--- /dev/null
++++ b/Day03_Task/app.log
+@@ -0,0 +1,250 @@
++2026-12-23 00:04:14 WARN Slow response
++2026-12-23 00:06:02 INFO User login
++2026-12-23 00:10:13 ERROR Database failed
++2026-12-23 00:11:33 ERROR Database failed
++2026-12-23 00:13:37 INFO Data saved
++2026-12-23 00:21:12 ERROR Database failed
++2026-12-23 00:21:51 ERROR Database failed
++2026-12-23 00:25:39 INFO Data saved
++2026-12-23 00:35:51 WARN Low memory
++2026-12-23 00:36:02 WARN Low memory
++2026-12-23 00:56:15 ERROR Database failed
++2026-12-23 01:05:42 WARN Slow response
++2026-12-23 01:09:24 INFO User login
++2026-12-23 01:12:24 WARN Slow response
++2026-12-23 01:13:49 INFO User login
++2026-12-23 01:19:02 ERROR File not found
++2026-12-23 01:26:16 WARN Low memory
++2026-12-23 01:30:09 INFO Server started
++2026-12-23 01:32:53 ERROR Database failed
++2026-12-23 01:33:56 ERROR File not found
++2026-12-23 01:40:46 ERROR Database failed
++2026-12-23 01:45:51 WARN Slow response
++2026-12-23 01:48:25 WARN Low memory
++2026-12-23 02:03:08 ERROR Database failed
++2026-12-23 02:04:57 WARN Slow response
++2026-12-23 02:05:49 ERROR Database failed
++2026-12-23 02:06:11 INFO Server started
++2026-12-23 02:14:53 INFO Data saved
++2026-12-23 02:17:26 WARN Slow response
++2026-12-23 02:19:15 WARN Low memory
++2026-12-23 02:21:23 WARN Slow response
++2026-12-23 02:25:39 ERROR File not found
++2026-12-23 02:33:54 INFO User login
++2026-12-23 02:33:55 INFO Data saved
++2026-12-23 02:40:09 ERROR Database failed
++2026-12-23 02:59:06 INFO User login
++2026-12-23 03:11:17 INFO Server started
++2026-12-23 03:14:24 INFO Data saved
++2026-12-23 03:14:56 ERROR Database failed
++2026-12-23 03:16:02 WARN Low memory
++2026-12-23 03:26:15 ERROR File not found
++2026-12-23 03:29:04 INFO Server started
++2026-12-23 03:46:10 ERROR File not found
++2026-12-23 03:58:16 WARN Slow response
++2026-12-23 04:03:39 INFO Server started
++2026-12-23 04:04:22 INFO User login
++2026-12-23 04:09:38 WARN Slow response
++2026-12-23 04:15:08 ERROR Database failed
++2026-12-23 04:16:44 WARN Low memory
++2026-12-23 04:19:06 ERROR Database failed
++2026-12-23 04:19:08 INFO Server started
++2026-12-23 04:20:47 INFO Server started
++2026-12-23 04:27:42 ERROR Database failed
++2026-12-23 04:43:23 INFO Data saved
++2026-12-23 04:49:32 INFO Server started
++2026-12-23 04:50:01 INFO User login
++2026-12-23 04:54:37 ERROR File not found
++2026-12-23 04:56:35 ERROR Database failed
++2026-12-23 05:11:01 WARN Low memory
++2026-12-23 05:11:48 WARN Low memory
++2026-12-23 05:15:44 WARN Slow response
++2026-12-23 05:37:13 INFO Data saved
++2026-12-23 05:38:39 WARN Slow response
++2026-12-23 05:40:46 WARN Slow response
++2026-12-23 05:58:18 WARN Low memory
++2026-12-23 06:00:41 ERROR Database failed
++2026-12-23 06:19:21 INFO Data saved
++2026-12-23 06:22:29 ERROR Database failed
++2026-12-23 06:36:38 INFO User login
++2026-12-23 06:51:34 WARN Low memory
++2026-12-23 06:53:15 INFO Server started
++2026-12-23 06:55:12 ERROR File not found
++2026-12-23 06:57:25 INFO User login
++2026-12-23 06:58:11 WARN Slow response
++2026-12-23 07:00:13 WARN Slow response
++2026-12-23 07:10:24 WARN Slow response
++2026-12-23 07:15:01 INFO Data saved
++2026-12-23 07:15:42 WARN Low memory
++2026-12-23 07:18:17 INFO User login
++2026-12-23 07:18:31 INFO Data saved
++2026-12-23 07:18:48 ERROR File not found
++2026-12-23 07:19:48 ERROR Database failed
++2026-12-23 07:21:24 ERROR File not found
++2026-12-23 07:23:17 INFO User login
++2026-12-23 07:30:45 ERROR File not found
++2026-12-23 07:34:02 WARN Slow response
++2026-12-23 07:54:42 WARN Slow response
++2026-12-23 07:57:05 INFO Data saved
++2026-12-23 07:59:35 ERROR Database failed
++2026-12-23 08:01:59 INFO Data saved
++2026-12-23 08:08:51 ERROR File not found
++2026-12-23 08:17:14 ERROR File not found
++2026-12-23 08:22:18 INFO Server started
++2026-12-23 08:24:03 ERROR File not found
++2026-12-23 08:26:28 WARN Slow response
++2026-12-23 08:26:58 INFO Server started
++2026-12-23 08:35:43 WARN Low memory
++2026-12-23 08:38:18 ERROR Database failed
++2026-12-23 08:48:17 INFO Server started
++2026-12-23 08:52:30 INFO Data saved
++2026-12-23 08:55:37 ERROR Database failed
++2026-12-23 09:00:26 WARN Slow response
++2026-12-23 09:04:04 WARN Slow response
++2026-12-23 09:08:04 INFO Data saved
++2026-12-23 09:21:44 ERROR Database failed
++2026-12-23 09:26:32 ERROR File not found
++2026-12-23 09:32:47 WARN Low memory
++2026-12-23 09:35:56 ERROR Database failed
++2026-12-23 09:39:34 INFO Data saved
++2026-12-23 09:41:21 WARN Slow response
++2026-12-23 09:48:55 WARN Slow response
++2026-12-23 09:58:33 WARN Slow response
++2026-12-23 10:05:08 ERROR Database failed
++2026-12-23 10:06:25 WARN Low memory
++2026-12-23 10:10:19 WARN Slow response
++2026-12-23 10:16:39 WARN Slow response
++2026-12-23 10:17:40 ERROR Database failed
++2026-12-23 10:20:50 ERROR Database failed
++2026-12-23 10:22:07 WARN Slow response
++2026-12-23 10:23:53 ERROR Database failed
++2026-12-23 10:42:57 ERROR Database failed
++2026-12-23 10:46:49 ERROR File not found
++2026-12-23 10:48:22 ERROR Database failed
++2026-12-23 10:58:14 ERROR Database failed
++2026-12-23 11:01:28 WARN Slow response
++2026-12-23 11:02:07 ERROR Database failed
++2026-12-23 11:08:52 WARN Low memory
++2026-12-23 11:11:10 ERROR Database failed
++2026-12-23 11:11:21 WARN Low memory
++2026-12-23 11:21:04 ERROR Database failed
++2026-12-23 11:22:41 INFO User login
++2026-12-23 11:36:33 INFO Data saved
++2026-12-23 11:41:14 WARN Low memory
++2026-12-23 11:48:12 ERROR Database failed
++2026-12-23 11:48:51 WARN Slow response
++2026-12-23 11:50:47 INFO Server started
++2026-12-23 11:50:50 WARN Low memory
++2026-12-23 12:15:42 INFO Server started
++2026-12-23 12:26:59 INFO Server started
++2026-12-23 12:39:29 ERROR Database failed
++2026-12-23 12:44:16 INFO Data saved
++2026-12-23 12:54:35 ERROR Database failed
++2026-12-23 13:13:12 ERROR File not found
++2026-12-23 13:17:17 ERROR Database failed
++2026-12-23 13:19:34 INFO User login
++2026-12-23 13:24:59 INFO Server started
++2026-12-23 13:44:19 WARN Slow response
++2026-12-23 14:01:17 WARN Slow response
++2026-12-23 14:08:19 ERROR File not found
++2026-12-23 14:21:48 WARN Slow response
++2026-12-23 14:22:18 ERROR File not found
++2026-12-23 14:44:29 WARN Slow response
++2026-12-23 14:45:42 INFO Server started
++2026-12-23 14:54:41 ERROR Database failed
++2026-12-23 14:54:48 ERROR Database failed
++2026-12-23 14:58:01 ERROR Database failed
++2026-12-23 15:12:44 ERROR Database failed
++2026-12-23 15:28:08 WARN Slow response
++2026-12-23 15:31:27 ERROR File not found
++2026-12-23 15:38:51 INFO User login
++2026-12-23 15:47:18 ERROR Database failed
++2026-12-23 15:50:05 ERROR Database failed
++2026-12-23 15:52:17 WARN Slow response
++2026-12-23 15:56:17 ERROR Database failed
++2026-12-23 15:57:24 INFO Data saved
++2026-12-23 16:03:19 WARN Slow response
++2026-12-23 16:09:45 ERROR Database failed
++2026-12-23 16:26:48 INFO Data saved
++2026-12-23 16:28:46 INFO Data saved
++2026-12-23 16:31:28 ERROR Database failed
++2026-12-23 16:32:49 INFO Server started
++2026-12-23 16:37:20 INFO Data saved
++2026-12-23 17:02:26 ERROR Database failed
++2026-12-23 17:15:59 WARN Slow response
++2026-12-23 17:21:12 INFO Data saved
++2026-12-23 17:22:55 ERROR Database failed
++2026-12-23 17:26:46 INFO Server started
++2026-12-23 17:42:36 ERROR Database failed
++2026-12-23 17:45:08 INFO User login
++2026-12-23 17:46:18 ERROR Database failed
++2026-12-23 17:49:04 WARN Slow response
++2026-12-23 17:57:48 INFO Data saved
++2026-12-23 17:58:06 WARN Low memory
++2026-12-23 17:59:28 WARN Low memory
++2026-12-23 18:00:20 ERROR File not found
++2026-12-23 18:10:33 INFO Server started
++2026-12-23 18:13:42 WARN Low memory
++2026-12-23 18:25:57 ERROR File not found
++2026-12-23 18:29:45 INFO User login
++2026-12-23 18:30:36 ERROR File not found
++2026-12-23 18:32:52 WARN Low memory
++2026-12-23 18:35:31 INFO User login
++2026-12-23 18:44:20 ERROR Database failed
++2026-12-23 18:44:39 INFO Data saved
++2026-12-23 18:54:56 ERROR Database failed
++2026-12-23 18:57:29 WARN Low memory
++2026-12-23 19:09:13 INFO Server started
++2026-12-23 19:15:06 INFO Server started
++2026-12-23 19:25:03 WARN Slow response
++2026-12-23 19:25:22 ERROR Database failed
++2026-12-23 19:25:29 WARN Slow response
++2026-12-23 19:32:42 WARN Low memory
++2026-12-23 19:33:42 WARN Slow response
++2026-12-23 19:50:09 INFO User login
++2026-12-23 19:54:30 WARN Slow response
++2026-12-23 19:58:20 WARN Low memory
++2026-12-23 20:03:19 WARN Slow response
++2026-12-23 20:04:59 ERROR File not found
++2026-12-23 20:14:37 ERROR Database failed
++2026-12-23 20:19:22 INFO Server started
++2026-12-23 20:24:07 WARN Slow response
++2026-12-23 20:28:49 WARN Low memory
++2026-12-23 20:29:01 WARN Slow response
++2026-12-23 20:29:03 INFO User login
++2026-12-23 20:32:24 INFO User login
++2026-12-23 20:48:20 INFO User login
++2026-12-23 21:04:04 INFO Server started
++2026-12-23 21:04:14 WARN Low memory
++2026-12-23 21:08:50 WARN Slow response
++2026-12-23 21:11:25 WARN Slow response
++2026-12-23 21:12:50 WARN Slow response
++2026-12-23 21:33:46 INFO User login
++2026-12-23 21:39:25 WARN Slow response
++2026-12-23 21:43:13 WARN Slow response
++2026-12-23 21:43:43 ERROR Database failed
++2026-12-23 21:49:29 WARN Slow response
++2026-12-23 21:52:19 ERROR Database failed
++2026-12-23 22:02:54 WARN Slow response
++2026-12-23 22:18:35 ERROR File not found
++2026-12-23 22:27:59 ERROR Database failed
++2026-12-23 22:30:44 WARN Slow response
++2026-12-23 22:39:09 ERROR Database failed
++2026-12-23 22:46:26 INFO Server started
++2026-12-23 22:46:42 ERROR File not found
++2026-12-23 22:48:14 ERROR File not found
++2026-12-23 22:53:39 WARN Low memory
++2026-12-23 22:58:52 ERROR File not found
++2026-12-23 23:03:05 ERROR Database failed
++2026-12-23 23:12:07 WARN Low memory
++2026-12-23 23:13:34 ERROR Database failed
++2026-12-23 23:14:36 WARN Slow response
++2026-12-23 23:16:58 INFO User login
++2026-12-23 23:22:42 INFO Server started
++2026-12-23 23:23:53 ERROR Database failed
++2026-12-23 23:25:53 INFO Data saved
++2026-12-23 23:29:16 WARN Slow response
++2026-12-23 23:46:58 ERROR File not found
++2026-12-23 23:53:45 ERROR Database failed
++2026-12-23 23:56:37 WARN Low memory
++2026-12-23 23:59:11 INFO Server started
+\ No newline at end of file
+diff --git a/Day03_Task/text.txt b/Day03_Task/text.txt
+new file mode 100644
+index 0000000..c816d90
+--- /dev/null
++++ b/Day03_Task/text.txt
+@@ -0,0 +1,7 @@
++Python is a popular programming language. Python is easy to learn and easy to use.
++
++Machine learning is a part of artificial intelligence. Python is widely used in machine learning and data science.
++
++Data science helps us understand data. Python provides many useful libraries for data analysis. Libraries like NumPy and Pandas are popular in Python.
++
++Artificial intelligence is changing the world. Machine learning helps computers learn from data. Python makes machine learning projects easier to build and understand.
+\ No newline at end of file
+-- 
+2.55.0.windows.3
+
