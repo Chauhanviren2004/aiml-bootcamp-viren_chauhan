@@ -31,7 +31,7 @@
 - `np.column_stack()` stacks 1D arrays as columns in a 2D array.
 
 # Task 03:
-anser for in question 3:
+answer for in question 3:
 1) NumPy starts to clearly win at around 10,000 elements, and its performance advantage usually increases as the array size grows.
 2) For tiny arrays, NumPy can be slower because creating and handling NumPy operations adds overhead, while simple Python loops have very little overhead.
 # Look It Up
